@@ -1,0 +1,3 @@
+# Optional at runtime, used only by scripts/build_paintings.py to normalise
+# traditional Chinese labels from Wikidata to simplified Chinese.
+zhconv>=0.4.1

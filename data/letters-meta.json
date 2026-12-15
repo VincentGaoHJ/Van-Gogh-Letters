@@ -1,0 +1,223 @@
+{
+  "generatedAt": "2026-12-15T02:40:17.225197+00:00",
+  "source": {
+    "title": "Vincent van Gogh – The Letters",
+    "editors": [
+      "Leo Jansen",
+      "Hans Luijten",
+      "Nienke Bakker"
+    ],
+    "year": 2009,
+    "publisher": "Van Gogh Museum & Huygens ING",
+    "url": "https://vangoghletters.org",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "letters": {
+    "total": 903,
+    "manuscripts": 25,
+    "fromVincent": 820,
+    "toVincent": 83,
+    "other": 0,
+    "byYear": {
+      "1872": 3,
+      "1873": 14,
+      "1874": 12,
+      "1875": 36,
+      "1876": 36,
+      "1877": 38,
+      "1878": 11,
+      "1879": 5,
+      "1880": 7,
+      "1881": 34,
+      "1882": 102,
+      "1883": 121,
+      "1884": 59,
+      "1885": 73,
+      "1886": 20,
+      "1887": 6,
+      "1888": 151,
+      "1889": 106,
+      "1890": 69
+    },
+    "minYear": 1872,
+    "maxYear": 1890,
+    "places": 35,
+    "topPlaces": [
+      [
+        "The Hague",
+        204
+      ],
+      [
+        "Arles",
+        173
+      ],
+      [
+        "Nuenen",
+        129
+      ],
+      [
+        "Paris",
+        95
+      ],
+      [
+        "Saint-Rémy-de-Provence",
+        61
+      ],
+      [
+        "Etten",
+        33
+      ],
+      [
+        "Amsterdam",
+        30
+      ],
+      [
+        "London",
+        23
+      ],
+      [
+        "Antwerp",
+        23
+      ],
+      [
+        "Auvers-sur-Oise",
+        18
+      ],
+      [
+        "Nieuw-Amsterdam",
+        16
+      ],
+      [
+        "Isleworth",
+        15
+      ]
+    ],
+    "senderCounts": [
+      [
+        "Vincent van Gogh",
+        820
+      ],
+      [
+        "Theo van Gogh",
+        39
+      ],
+      [
+        "Paul Gauguin",
+        16
+      ],
+      [
+        "Jo van Gogh-Bonger",
+        5
+      ],
+      [
+        "Joseph Roulin",
+        4
+      ],
+      [
+        "Arnold Koning",
+        2
+      ],
+      [
+        "Theo van Gogh and Jo van Gogh-Bonger",
+        2
+      ],
+      [
+        "Paul Signac",
+        2
+      ],
+      [
+        "Willemien van Gogh",
+        1
+      ],
+      [
+        "Anna van Gogh",
+        1
+      ],
+      [
+        "Anthon van Rappard",
+        1
+      ],
+      [
+        "John Peter Russell",
+        1
+      ]
+    ],
+    "recipientCounts": [
+      [
+        "Theo van Gogh",
+        651
+      ],
+      [
+        "Vincent van Gogh",
+        83
+      ],
+      [
+        "Anthon van Rappard",
+        58
+      ],
+      [
+        "Emile Bernard",
+        22
+      ],
+      [
+        "Willemien van Gogh",
+        21
+      ],
+      [
+        "Anna van Gogh-Carbentus",
+        8
+      ],
+      [
+        "Theo van Gogh and Jo van Gogh-Bonger",
+        7
+      ],
+      [
+        "Anton Kerssemakers",
+        5
+      ],
+      [
+        "Willem van Stockum and Caroline van Stockum-Haanebeek",
+        4
+      ],
+      [
+        "Theodorus van Gogh and Anna van Gogh-Carbentus",
+        4
+      ],
+      [
+        "Michiel de Zwart",
+        4
+      ],
+      [
+        "Paul Gauguin",
+        4
+      ]
+    ],
+    "languages": {
+      "nl": 578,
+      "fr": 317,
+      "en": 8
+    }
+  },
+  "allByYear": {
+    "1872": 3,
+    "1873": 15,
+    "1874": 14,
+    "1875": 39,
+    "1876": 39,
+    "1877": 40,
+    "1878": 11,
+    "1879": 5,
+    "1880": 7,
+    "1881": 35,
+    "1882": 102,
+    "1883": 122,
+    "1884": 59,
+    "1885": 74,
+    "1886": 20,
+    "1887": 6,
+    "1888": 153,
+    "1889": 108,
+    "1890": 76
+  }
+}

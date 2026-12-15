@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 · 梵高地图</title>
+  <meta name="description" content="梵高地图是一个把梵高画作的馆藏地点与书信集重新组织在一起的独立数字人文项目。">
+  <meta name="theme-color" content="#0c1a2c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page page-about">
+  <header class="site-header" id="site-header">
+    <a class="brand" href="index.html" aria-label="梵高地图首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+        <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6M9 9l4.2 4.2M26.8 26.8L31 31M31 9l-4.2 4.2M13.2 26.8L9 31"/>
+        </g>
+        <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">梵高地图</span>
+        <span class="brand-sub">Van Gogh Atlas</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">馆藏地图</a>
+      <a class="nav-link" href="paintings.html">画作</a>
+      <a class="nav-link" href="letters.html">书信</a>
+      <a class="nav-link is-active" href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main>
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="eyebrow">About the Project</p>
+        <h1>关于这个项目</h1>
+        <p class="page-lede">梵高地图是一个独立数字人文项目：把散落在世界各地的画作馆藏与 903 封书信，重新放进一张可以漫游、可以检索的地图与时间线。</p>
+      </div>
+    </header>
+
+    <div class="about-layout">
+      <p class="about-lead">文森特·梵高的画如今分布在不同国家的博物馆、私人收藏与历史来源之中；他留下的书信，则记录了一个画家如何看世界、如何工作，也记录了他与提奥、高更、贝尔纳等人的关系。这个网站尝试把两端放在同一个入口里：一端是空间，一端是时间。</p>
+
+      <div class="fact-grid">
+        <div class="fact-card">
+          <strong data-stat="paintings">966</strong>
+          <span>幅画作，来自 Wikidata</span>
+        </div>
+        <div class="fact-card">
+          <strong data-stat="museums">137</strong>
+          <span>个可定位的馆藏地点</span>
+        </div>
+        <div class="fact-card">
+          <strong data-stat="letters">903</strong>
+          <span>封现存书信</span>
+        </div>
+        <div class="fact-card">
+          <strong data-stat="manuscripts">25</strong>
+          <span>件相关手稿</span>
+        </div>
+      </div>
+
+      <section class="about-section">
+        <h2>把画放回地图</h2>
+        <p>画作数据来自 Wikidata 的公开查询。我们选取“创作者为文森特·梵高、类型为绘画”的条目，并读取它们的收藏机构（P195）与收藏机构坐标（P625），再按收藏机构汇总为地图上的光点。一幅画如果有多条收藏记录，会优先采用带有坐标的机构记录；没有坐标、或只记录为私人收藏与历史来源的机构，则保留在画作列表中，但不落在地图上。</p>
+        <p>因此，地图覆盖了 <strong data-stat="locatedPaintings">719</strong> 件画作、<strong data-stat="museums">137</strong> 个可定位地点、<strong data-stat="countries">29</strong> 个国家或地区；其余 <strong data-stat="unlocatedPaintings">247</strong> 件的收藏地未定或无法定位。</p>
+      </section>
+
+      <section class="about-section">
+        <h2>把字句还给时间</h2>
+        <p>书信部分以 Leo Jansen、Hans Luijten 与 Nienke Bakker 编辑的六卷本《Vincent van Gogh – The Letters》（2009）为底本。数据集包含 903 封书信与 25 件相关手稿，其中 820 封由梵高寄出，83 封写给他。每封信保留荷兰语、法语或英语原文，以及英文译文和编者注释；时间线按照写作年代排列，并可按人物、地点与年份筛选。</p>
+        <p>书信正文没有翻译成中文：网站界面为中文，阅读区保留 2009 年英文版译文与原文，便于对照和引用。全文搜索基于英文译文的纯文本索引，首次搜索时才会加载。</p>
+      </section>
+
+      <section class="about-section">
+        <h2>数据从哪里来</h2>
+        <div class="source-card">
+          <h3>Wikidata</h3>
+          <p>画作、年代、收藏机构与坐标来自 <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> 的公开 SPARQL 查询服务。Wikidata 数据以 CC0 许可发布；其准确性依赖于社区编辑，可能与最新研究、馆藏变更或拍卖记录不同步。</p>
+        </div>
+        <div class="source-card">
+          <h3>Wikimedia Commons</h3>
+          <p>画作图片从 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> 动态加载，缩略图 URL 通过 Commons API 获取。每幅图的许可信息以其 Commons 文件页为准；本页在画作详情中提供文件页链接。少数原始扫描文件过大、无法生成缩略图时，会替换为同一作品的较小扫描版本。</p>
+        </div>
+        <div class="source-card">
+          <h3>Vincent van Gogh – The Letters</h3>
+          <p>书信文本来自 <a href="https://vangoghletters.org/" target="_blank" rel="noopener">vangoghletters.org</a> 发布的 TEI XML 数据（本项目的构建脚本使用 Internet Archive 保存的 2018 年快照）。编辑与出版方为 Van Gogh Museum 与 Huygens ING（KNAW）。</p>
+        </div>
+      </section>
+
+      <section class="about-section">
+        <h2>许可与使用</h2>
+        <p>书信的原文、英文译文与编者注释以 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 许可发布，本项目中由这些文本转换得到的 JSON 数据与页面呈现同样按该许可使用，且不得用于商业目的。画作元数据来自 Wikidata（CC0）；插图的权利状态见各自的 Wikimedia Commons 文件页；地图底图由 OpenStreetMap 贡献者提供。网站代码以 MIT 许可发布。</p>
+        <p>这是一个非商业的独立项目，与 Van Gogh Museum、Huygens ING 或 Wikimedia 没有任何隶属或合作关系。</p>
+      </section>
+
+      <section class="about-section">
+        <h2>已知局限</h2>
+        <ul>
+          <li>“梵高的画作”在 Wikidata 中的收录并不等同于某一本作品目录：可能包含归属存疑、习作、遗失或仅存照片的作品，也可能缺少尚未被社区录入的作品。本站在构建时排除了 1890 年之后创作日期的明显误录条目。</li>
+          <li>收藏机构字段有时记录的是历史收藏来源，而不是今天的展出地点；地图另有 247 件画作没有可用坐标，因此并未显示在地图上。</li>
+          <li>所有图片均通过外链加载，网络受限、Commons 限流或原始文件损坏时可能显示“图像暂不可用”。</li>
+          <li>书信译文为 2009 年英文版本，未包含中文翻译；日期为模糊日期时，页面会按年或月显示，并附上原书日期字符串。</li>
+          <li>书信部分只呈现文字与编者注释，不包含手稿影印图像；原始版本页面由 Internet Archive 存档提供链接。</li>
+        </ul>
+      </section>
+
+      <section class="about-section">
+        <h2>在本地运行与更新数据</h2>
+        <p>这是一个纯静态网站，但数据以 JSON 形式异步读取，需要通过 HTTP 服务器访问：</p>
+        <div class="source-card">
+          <p><code>python3 -m http.server 8000</code></p>
+          <p>然后打开 <code>http://localhost:8000</code>。如需重新抓取数据：</p>
+          <p><code>python3 scripts/build_paintings.py</code><br><code>python3 scripts/build_letters.py</code></p>
+        </div>
+      </section>
+
+      <section class="about-section">
+        <h2>继续探索</h2>
+        <p>从这里开始：<a href="index.html#map">在地图上找一幅画</a>，或从 <a href="letter.html?id=001">第 001 封信</a> 开始读起。</p>
+      </section>
+
+      <div class="about-example-band">
+        “画作在空间里，书信在时间里。这个项目的任务，只是让它们重新靠在一起。”</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+            <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6M9 9l4.2 4.2M26.8 26.8L31 31M31 9l-4.2 4.2M13.2 26.8L9 31"/>
+            </g>
+            <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+          </svg>
+          <span>梵高地图</span>
+        </div>
+        <p>在世界的坐标里，重读文森特·梵高的画作与书信。</p>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="index.html">馆藏地图</a>
+        <a href="paintings.html">画作</a>
+        <a href="letters.html">书信</a>
+        <a href="about.html">关于</a>
+      </div>
+      <div class="footer-col footer-sources">
+        <h4>数据与许可</h4>
+        <p>画作：<a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> · 图像：<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+        <p>书信：<a href="https://vangoghletters.org/" target="_blank" rel="noopener">Vincent van Gogh – The Letters</a><br>Van Gogh Museum &amp; Huygens ING · CC BY-NC-SA 4.0</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Van Gogh Atlas · 独立数字人文项目</span>
+      <span>本项目与梵高博物馆无关联</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+</body>
+</html>

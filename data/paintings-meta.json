@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-15T02:57:13.330208+00:00",
+  "paintings": {
+    "total": 966,
+    "withImage": 961,
+    "withLocation": 719,
+    "collections": 155,
+    "mappedMuseums": 137,
+    "countries": 29,
+    "unknownLocation": 228,
+    "withoutCoords": 19,
+    "minYear": 1880,
+    "maxYear": 1890,
+    "byYear": {
+      "1880": 2,
+      "1881": 20,
+      "1882": 35,
+      "1883": 33,
+      "1884": 68,
+      "1885": 138,
+      "1886": 95,
+      "1887": 140,
+      "1888": 165,
+      "1889": 149,
+      "1890": 113
+    }
+  },
+  "museums": {
+    "listed": 155,
+    "mapped": 137
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>书信 · 梵高地图</title>
+  <meta name="description" content="阅读梵高书信的原文、英文译文与编者注释。">
+  <meta name="theme-color" content="#0c1a2c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page page-reader">
+  <header class="site-header" id="site-header">
+    <a class="brand" href="index.html" aria-label="梵高地图首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+        <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6M9 9l4.2 4.2M26.8 26.8L31 31M31 9l-4.2 4.2M13.2 26.8L9 31"/>
+        </g>
+        <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">梵高地图</span>
+        <span class="brand-sub">Van Gogh Atlas</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">馆藏地图</a>
+      <a class="nav-link" href="paintings.html">画作</a>
+      <a class="nav-link is-active" href="letters.html">书信</a>
+      <a class="nav-link" href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main>
+    <header class="page-head reader-head">
+      <div class="page-head-inner">
+        <a class="back-link" href="letters.html">← 返回书信集</a>
+        <p class="eyebrow" id="reader-eyebrow">正在读取</p>
+        <h1 id="reader-title">加载中…</h1>
+        <p class="reader-subtitle" id="reader-subtitle"></p>
+        <dl class="reader-meta" id="reader-meta"></dl>
+      </div>
+    </header>
+
+    <div class="reader-layout">
+      <article class="reader-article" id="reader-article" aria-live="polite">
+        <div class="reader-tools">
+          <div class="lang-tabs" id="lang-tabs" role="tablist" aria-label="选择文本语言"></div>
+          <a class="reader-year-link" id="reader-year-link" href="#" hidden></a>
+        </div>
+
+        <div class="reader-body" id="reader-body">
+          <p class="reader-loading">正在读取书信…</p>
+        </div>
+
+        <details class="reader-notes" id="notes-details" hidden>
+          <summary>编者注释 <span id="notes-count"></span></summary>
+          <div id="notes-body"></div>
+        </details>
+
+        <details class="reader-notes" id="textual-details" hidden>
+          <summary>文本说明</summary>
+          <div id="textual-body"></div>
+        </details>
+
+        <div class="reader-source" id="reader-source"></div>
+
+        <nav class="reader-nav" id="reader-nav" aria-label="相邻书信" hidden>
+          <a id="reader-prev" href="#">
+            <span>上一封</span>
+            <strong></strong>
+          </a>
+          <a id="reader-next" href="#">
+            <span>下一封</span>
+            <strong></strong>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+            <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6M9 9l4.2 4.2M26.8 26.8L31 31M31 9l-4.2 4.2M13.2 26.8L9 31"/>
+            </g>
+            <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+          </svg>
+          <span>梵高地图</span>
+        </div>
+        <p>在世界的坐标里，重读文森特·梵高的画作与书信。</p>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="index.html">馆藏地图</a>
+        <a href="paintings.html">画作</a>
+        <a href="letters.html">书信</a>
+        <a href="about.html">关于</a>
+      </div>
+      <div class="footer-col footer-sources">
+        <h4>数据与许可</h4>
+        <p>画作：<a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> · 图像：<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+        <p>书信：<a href="https://vangoghletters.org/" target="_blank" rel="noopener">Vincent van Gogh – The Letters</a><br>Van Gogh Museum &amp; Huygens ING · CC BY-NC-SA 4.0</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Van Gogh Atlas · 独立数字人文项目</span>
+      <span>本项目与梵高博物馆无关联</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/letter.js"></script>
+</body>
+</html>

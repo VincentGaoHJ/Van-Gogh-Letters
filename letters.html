@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>书信 · 梵高地图</title>
+  <meta name="description" content="梵高书信集：903 封存世信件与 25 件相关手稿，含原文、英文译文和编者注释。">
+  <meta name="theme-color" content="#0c1a2c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page page-letters">
+  <header class="site-header" id="site-header">
+    <a class="brand" href="index.html" aria-label="梵高地图首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+        <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6M9 9l4.2 4.2M26.8 26.8L31 31M31 9l-4.2 4.2M13.2 26.8L9 31"/>
+        </g>
+        <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">梵高地图</span>
+        <span class="brand-sub">Van Gogh Atlas</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="index.html">馆藏地图</a>
+      <a class="nav-link" href="paintings.html">画作</a>
+      <a class="nav-link is-active" href="letters.html">书信</a>
+      <a class="nav-link" href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main>
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="eyebrow">The Letters · 1872—1890</p>
+        <h1>书信</h1>
+        <p class="page-lede">903 封现存信件，820 封出自梵高之手，83 封写给他。原文、英文译文与编者注释，沿着时间重新排列。</p>
+        <div class="head-stats">
+          <div class="head-stat"><strong data-stat="letters">903</strong><span>封信</span></div>
+          <div class="head-stat"><strong data-stat="fromVincent">820</strong><span>梵高寄出</span></div>
+          <div class="head-stat"><strong data-stat="toVincent">83</strong><span>写给梵高</span></div>
+          <div class="head-stat"><strong data-stat="manuscripts">25</strong><span>相关手稿</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="letters-layout">
+      <aside class="letter-filters" aria-label="筛选书信">
+        <div class="filter-group">
+          <h3>方向</h3>
+          <div class="segmented" id="direction-filter" role="group" aria-label="书信方向">
+            <button type="button" data-direction="" class="is-active">全部</button>
+            <button type="button" data-direction="from">梵高寄出</button>
+            <button type="button" data-direction="to">写给梵高</button>
+          </div>
+        </div>
+        <div class="filter-field">
+          <label for="letter-correspondent">通信对象</label>
+          <select id="letter-correspondent"></select>
+        </div>
+        <div class="filter-field">
+          <label for="letter-place">书写地点</label>
+          <select id="letter-place"></select>
+        </div>
+        <div class="filter-field">
+          <label for="letter-year">年份</label>
+          <select id="letter-year"></select>
+        </div>
+        <label class="filter-check">
+          <input type="checkbox" id="include-manuscripts">
+          含相关手稿（25 件）
+        </label>
+        <button class="text-button" type="button" id="letter-reset">重置筛选</button>
+        <p class="filter-footnote">正文为 2009 年英文译文，可切换原文；全文检索基于英文译文。文本来源：Van Gogh Museum &amp; Huygens ING，CC BY-NC-SA 4.0。</p>
+      </aside>
+
+      <section class="letters-main" aria-label="书信列表">
+        <div class="letters-toolbar">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="letter-search" placeholder="搜索人物、地点、标题或全文" autocomplete="off" aria-label="搜索书信">
+          </label>
+          <p class="letter-result-count" id="letter-result-count">正在加载…</p>
+        </div>
+        <p class="search-status" id="letter-search-status" hidden></p>
+        <div class="letter-timeline" id="letter-timeline"></div>
+        <div class="letters-empty" id="letters-empty" hidden>
+          <strong>没有找到匹配的书信</strong>
+          试试更短的关键词，或清除通信对象、地点和年份筛选。
+        </div>
+        <div class="load-more-wrap" id="letters-load-more-wrap" hidden>
+          <button class="btn btn-outline" id="letters-load-more" type="button">加载更多</button>
+          <p class="results-note" id="letters-note"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+            <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6M9 9l4.2 4.2M26.8 26.8L31 31M31 9l-4.2 4.2M13.2 26.8L9 31"/>
+            </g>
+            <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+          </svg>
+          <span>梵高地图</span>
+        </div>
+        <p>在世界的坐标里，重读文森特·梵高的画作与书信。</p>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="index.html">馆藏地图</a>
+        <a href="paintings.html">画作</a>
+        <a href="letters.html">书信</a>
+        <a href="about.html">关于</a>
+      </div>
+      <div class="footer-col footer-sources">
+        <h4>数据与许可</h4>
+        <p>画作：<a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> · 图像：<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+        <p>书信：<a href="https://vangoghletters.org/" target="_blank" rel="noopener">Vincent van Gogh – The Letters</a><br>Van Gogh Museum &amp; Huygens ING · CC BY-NC-SA 4.0</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Van Gogh Atlas · 独立数字人文项目</span>
+      <span>本项目与梵高博物馆无关联</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/letters.js"></script>
+</body>
+</html>

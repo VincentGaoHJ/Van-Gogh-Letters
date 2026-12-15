@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>梵高地图 · Van Gogh Atlas</title>
+  <meta name="description" content="把梵高的画作放回世界地图，并重读他留下的 903 封书信。">
+  <meta name="theme-color" content="#0c1a2c">
+  <meta property="og:title" content="梵高地图 · Van Gogh Atlas">
+  <meta property="og:description" content="966 幅画作的馆藏地点，903 封书信的来路与去处。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/img/hero-starry-night.jpg">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet-markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet-markercluster/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page page-home">
+  <header class="site-header" id="site-header">
+    <a class="brand" href="index.html" aria-label="梵高地图首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+        <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6M9 9l4.2 4.2M26.8 26.8L31 31M31 9l-4.2 4.2M13.2 26.8L9 31"/>
+        </g>
+        <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">梵高地图</span>
+        <span class="brand-sub">Van Gogh Atlas</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link is-active" href="index.html">馆藏地图</a>
+      <a class="nav-link" href="paintings.html">画作</a>
+      <a class="nav-link" href="letters.html">书信</a>
+      <a class="nav-link" href="about.html">关于</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-bg" role="img" aria-label="文森特·梵高《星夜》，1889 年"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Van Gogh Atlas · 1853—1890</p>
+        <h1>在世界的坐标里，<br><em>遇见梵高。</em></h1>
+        <p class="hero-lede">从海牙到奥维尔，从世界各地的馆藏到 903 封书信的来路与去处。把画放回地图，把字句还给时间。</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#map">探索馆藏地图</a>
+          <a class="btn btn-ghost" href="letters.html">走进书信集</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt data-stat="paintings">966</dt><dd>画作</dd></div>
+          <div><dt data-stat="museums">137</dt><dd>馆藏地标</dd></div>
+          <div><dt data-stat="countries">29</dt><dd>国家 / 地区</dd></div>
+          <div><dt data-stat="letters">903</dt><dd>封书信</dd></div>
+        </dl>
+      </div>
+      <a class="scroll-cue" href="#map"><span>向下探索</span></a>
+      <p class="hero-credit">背景：Vincent van Gogh, <em>The Starry Night</em>, 1889 · MoMA · <a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_2.jpg" target="_blank" rel="noopener">Wikimedia Commons（CC BY-SA 4.0）</a></p>
+    </section>
+
+    <section class="section map-section" id="map">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="eyebrow">The Map</p>
+          <h2>画作，如今在哪里</h2>
+          <p class="section-lede">依据 Wikidata 的收藏机构信息，把梵高的画作落回世界地图。每一枚光点是一座博物馆，点击它，看看那里的梵高。</p>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-wrap">
+            <div id="museum-map" class="museum-map" role="region" aria-label="梵高画作收藏地互动地图"></div>
+            <button class="map-reset" id="map-reset" type="button" title="回到全图">全图</button>
+            <div class="map-hint">点击光点查看馆藏 · 使用 + / − 缩放</div>
+          </div>
+
+          <aside class="map-panel" id="map-panel" aria-label="馆藏地点">
+            <div class="panel-head">
+              <h3>馆藏地点</h3>
+              <span class="panel-count" id="museum-count">137</span>
+            </div>
+            <label class="panel-search">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="museum-search" placeholder="搜索博物馆或城市" autocomplete="off" aria-label="搜索博物馆或城市">
+            </label>
+            <div class="panel-list" id="museum-list" aria-live="polite">
+              <p class="panel-loading">正在加载馆藏地点…</p>
+            </div>
+            <div class="panel-footnote">
+              地图上只显示有坐标的收藏地点。<a href="paintings.html">查看全部画作 →</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="map-summary">
+          <p>地图覆盖 <strong data-stat="locatedPaintings">719</strong> 件画作、<strong data-stat="museums">137</strong> 个可定位的馆藏地点；另有 <strong data-stat="unlocatedPaintings">247</strong> 件的收藏地未定或无法定位。</p>
+          <p class="map-summary-note">馆藏信息来自 Wikidata，部分“收藏机构”可能是历史来源，而非今日所在地。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark letters-teaser" id="letters">
+      <div class="section-inner">
+        <div class="letters-teaser-grid">
+          <div class="teaser-copy">
+            <p class="eyebrow">The Letters · 1872—1890</p>
+            <h2>903 封信，<br><em>一个人的一生。</em></h2>
+            <p class="section-lede">从海牙的第一封信，到奥维尔最后的字句。梵高在信里谈论金钱、疾病和爱情，也谈论他想画下的每一片夜空。</p>
+            <div class="year-bars" id="year-bars" aria-label="每年书信数量"></div>
+            <p class="year-bars-caption">每年存世信件数量 · 点击年份进入该年书信</p>
+            <a class="btn btn-ghost-dark" href="letters.html">走进书信集 <span aria-hidden="true">→</span></a>
+          </div>
+
+          <figure class="quote-card">
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <blockquote>
+              <p class="quote-zh">“我越想越觉得，没有什么比去爱人更真正具有艺术性了。”</p>
+              <p class="quote-en">…the more I think about it the more I feel that there’s nothing more genuinely artistic than to love people.</p>
+            </blockquote>
+            <figcaption>
+              <span>致提奥 · 阿尔勒 · 1888 年 9 月 18 日</span>
+              <a href="letter.html?id=682">第 682 封信 <span aria-hidden="true">→</span></a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+            <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M20 4.5v6M20 29.5v6M4.5 20h6M29.5 20h6M9 9l4.2 4.2M26.8 26.8L31 31M31 9l-4.2 4.2M13.2 26.8L9 31"/>
+            </g>
+            <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+          </svg>
+          <span>梵高地图</span>
+        </div>
+        <p>在世界的坐标里，重读文森特·梵高的画作与书信。</p>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="index.html">馆藏地图</a>
+        <a href="paintings.html">画作</a>
+        <a href="letters.html">书信</a>
+        <a href="about.html">关于</a>
+      </div>
+      <div class="footer-col footer-sources">
+        <h4>数据与许可</h4>
+        <p>画作：<a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> · 图像：<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+        <p>书信：<a href="https://vangoghletters.org/" target="_blank" rel="noopener">Vincent van Gogh – The Letters</a><br>Van Gogh Museum &amp; Huygens ING · CC BY-NC-SA 4.0</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Van Gogh Atlas · 独立数字人文项目</span>
+      <span>本项目与梵高博物馆无关联</span>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/vendor/leaflet-markercluster/leaflet.markercluster.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
