@@ -20,10 +20,9 @@
   let paintingsPromise = null;
   let allBounds = null;
   let mapResizeObserver = null;
-  let mapLabelGroup = null;
 
   const TILE_SIZE = 256;
-  const MAP_LABEL_MAX_ZOOM = 4;
+  const MAP_LABEL_MAX_ZOOM = 2;
 
   // Never let the world shrink to an isolated square inside the map card.
   // The minimum zoom is the lowest zoom at which the tile layer still covers
@@ -43,10 +42,26 @@
   }
 
   function updateMapLabels() {
-    if (!map || !mapLabelGroup) return;
-    const shouldShow = map.getZoom() <= MAP_LABEL_MAX_ZOOM;
-    if (shouldShow && !map.hasLayer(mapLabelGroup)) map.addLayer(mapLabelGroup);
-    if (!shouldShow && map.hasLayer(mapLabelGroup)) map.removeLayer(mapLabelGroup);
+    if (!map || !mapEl) return;
+    const show = map.getZoom() <= MAP_LABEL_MAX_ZOOM;
+    mapEl.classList.toggle("show-marker-labels", show);
+    if (!show) return;
+
+    const size = map.getSize();
+    markersById.forEach(function (marker) {
+      const icon = marker.getElement();
+      if (!icon) return;
+      const label = icon.querySelector(".museum-marker-label");
+      if (!label) return;
+      const point = map.latLngToContainerPoint(marker.getLatLng());
+      const labelWidth = label.offsetWidth || 110;
+      const fits =
+        point.x >= 8 &&
+        point.y >= 8 &&
+        point.y <= size.y - 8 &&
+        point.x + 14 + labelWidth <= size.x;
+      icon.classList.toggle("label-outside", !fits);
+    });
   }
 
   function loadPaintings() {
@@ -72,12 +87,18 @@
     }
   }
 
+  function markerLabel(museum) {
+    return museum.mapLabel || museum.city || "";
+  }
+
   function markerIcon(museum, selected) {
     const count = museum.count || 1;
     const size = Math.max(14, Math.min(34, Math.round(8 + Math.sqrt(count) * 1.8)));
+    const label = markerLabel(museum);
+    const labelHtml = label ? `<span class="museum-marker-label">${VGA.esc(label)}</span>` : "";
     return L.divIcon({
       className: selected ? "museum-marker is-selected" : "museum-marker",
-      html: `<div class="museum-dot" style="width:${size}px;height:${size}px"></div>`,
+      html: `<div class="museum-dot" style="width:${size}px;height:${size}px"></div>${labelHtml}`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2]
     });
@@ -130,8 +151,8 @@
       iconCreateFunction: clusterIcon
     });
     map.addLayer(clusterGroup);
-    mapLabelGroup = L.layerGroup().addTo(map);
     map.on("zoomend", updateMapLabels);
+    map.on("moveend", updateMapLabels);
 
     if (resetEl) {
       resetEl.addEventListener("click", function () {
@@ -179,6 +200,7 @@
         if (!map) return;
         map.invalidateSize();
         updateMinZoom();
+        updateMapLabels();
       });
     }
 
@@ -193,6 +215,7 @@
       map.invalidateSize();
       updateMinZoom();
       if (!selectedMuseumId) fitAll();
+      updateMapLabels();
     });
 
     // expose for tests / debugging
@@ -230,22 +253,6 @@
       });
       markersById.set(museum.id, marker);
       clusterGroup.addLayer(marker);
-
-      if (museum.mapLabel) {
-        mapLabelGroup.addLayer(
-          L.marker([Number(museum.lat), Number(museum.lon)], {
-            icon: L.divIcon({
-              className: "museum-map-label",
-              html: `<span>${VGA.esc(museum.mapLabel)}</span>`,
-              iconSize: [0, 0],
-              iconAnchor: [0, 0]
-            }),
-            interactive: false,
-            keyboard: false,
-            pane: "tooltipPane"
-          })
-        );
-      }
     });
 
     allBounds = clusterGroup.getBounds();
@@ -262,6 +269,7 @@
       map.invalidateSize();
       updateMinZoom();
       fitAll();
+      updateMapLabels();
     }, 250);
   }
 

@@ -1021,17 +1021,13 @@ em {
   border-top-color: var(--navy-900) !important;
 }
 
-.museum-map-label {
-  border: 0;
-  background: transparent;
-  pointer-events: none;
-}
-
-.museum-map-label span {
+.museum-marker-label {
+  display: none;
   position: absolute;
-  left: 13px;
-  top: 0;
-  display: inline-block;
+  left: calc(100% + 7px);
+  top: 50%;
+  pointer-events: auto;
+  cursor: pointer;
   padding: 3px 8px;
   border: 1px solid rgba(255, 253, 248, 0.35);
   border-radius: 999px;
@@ -1042,8 +1038,17 @@ em {
   letter-spacing: 0.03em;
   line-height: 1.35;
   white-space: nowrap;
+  user-select: none;
   transform: translateY(-50%);
   box-shadow: 0 4px 12px rgba(7, 18, 31, 0.22);
+}
+
+.museum-map.show-marker-labels .museum-marker-label {
+  display: inline-block;
+}
+
+.museum-map.show-marker-labels .museum-marker.label-outside .museum-marker-label {
+  display: none;
 }
 
 .map-error {

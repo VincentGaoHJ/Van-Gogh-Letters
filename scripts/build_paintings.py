@@ -60,6 +60,9 @@ MUSEUM_OVERRIDES = {
         "cityEn": "Honolulu, Hawaii",
         "mapLabel": "夏威夷 · 火奴鲁鲁",
     },
+    "Q176251": {"mapLabel": "马德里"},
+    "Q82941": {"mapLabel": "圣保罗"},
+    "Q1848918": {"mapLabel": "布宜诺斯艾利斯"},
 }
 
 # Q5582 = Vincent van Gogh, Q3305213 = painting
