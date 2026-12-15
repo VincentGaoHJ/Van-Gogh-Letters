@@ -49,6 +49,19 @@ IMAGE_ALTERNATIVES = {
         "Van Gogh - Starry Night 2.jpg",
 }
 
+# Wikidata's Chinese label for the Honolulu Museum of Art still uses its old
+# name, and its "city" value does not mention Hawaii. Apply those display
+# corrections here so a rebuild keeps the clearer map entry.
+MUSEUM_OVERRIDES = {
+    "Q128316": {
+        "name": "火奴鲁鲁艺术博物馆（原檀香山艺术学院）",
+        "nameEn": "Honolulu Museum of Art",
+        "city": "火奴鲁鲁（夏威夷）",
+        "cityEn": "Honolulu, Hawaii",
+        "mapLabel": "夏威夷 · 火奴鲁鲁",
+    },
+}
+
 # Q5582 = Vincent van Gogh, Q3305213 = painting
 PAINTINGS_QUERY = """
 SELECT ?painting ?paintingLabel ?collection ?collectionLabel ?coords
@@ -231,6 +244,11 @@ def merge_rows(en_rows: list[dict], zh_rows: list[dict]) -> tuple[list[dict], di
             city_name = pref(coll["city_labels"])
             city_name_en = coll["city_labels"].get("en")
             coords = coll["coords"]
+            override = MUSEUM_OVERRIDES.get(collection_id, {})
+            collection_name = override.get("name", collection_name)
+            collection_name_en = override.get("nameEn", collection_name_en)
+            city_name = override.get("city", city_name)
+            city_name_en = override.get("cityEn", city_name_en)
         else:
             collection_id = "__unknown__"
             collection_name = "收藏地未定"
@@ -283,16 +301,18 @@ def merge_rows(en_rows: list[dict], zh_rows: list[dict]) -> tuple[list[dict], di
     collections_out = {}
     for cid, c in collections.items():
         coords = c["coords"]
+        override = MUSEUM_OVERRIDES.get(cid, {})
         collections_out[cid] = {
             "id": cid,
-            "name": pref(c["labels"]),
-            "nameEn": c["labels"].get("en"),
+            "name": override.get("name", pref(c["labels"])),
+            "nameEn": override.get("nameEn", c["labels"].get("en")),
             "countryId": c["country"],
             "country": pref(c["country_labels"]),
             "countryEn": c["country_labels"].get("en"),
             "cityId": c["city"],
-            "city": pref(c["city_labels"]),
-            "cityEn": c["city_labels"].get("en"),
+            "city": override.get("city", pref(c["city_labels"])),
+            "cityEn": override.get("cityEn", c["city_labels"].get("en")),
+            "mapLabel": override.get("mapLabel"),
             "lat": coords[0] if coords else None,
             "lon": coords[1] if coords else None,
             "mapped": bool(coords),
@@ -453,6 +473,7 @@ def main() -> None:
                 "cityId": c["cityId"],
                 "city": c["city"],
                 "cityEn": c["cityEn"],
+                "mapLabel": c.get("mapLabel"),
                 "lat": c["lat"],
                 "lon": c["lon"],
             })
@@ -469,6 +490,7 @@ def main() -> None:
                 "cityId": None,
                 "city": None,
                 "cityEn": None,
+                "mapLabel": None,
                 "lat": None,
                 "lon": None,
             })

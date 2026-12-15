@@ -967,7 +967,7 @@ em {
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #f8db9d, #d79f2c 72%);
   border: 2px solid #fffbe8;
-  box-shadow: 0 2px 9px rgba(7, 18, 31, 0.36);
+  box-shadow: 0 0 0 1px rgba(7, 18, 31, 0.32), 0 2px 9px rgba(7, 18, 31, 0.36);
   transition: box-shadow 0.2s ease;
 }
 
@@ -1019,6 +1019,31 @@ em {
 
 .museum-tooltip::before {
   border-top-color: var(--navy-900) !important;
+}
+
+.museum-map-label {
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.museum-map-label span {
+  position: absolute;
+  left: 13px;
+  top: 0;
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 253, 248, 0.35);
+  border-radius: 999px;
+  background: rgba(12, 26, 44, 0.9);
+  color: var(--gold-soft);
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  box-shadow: 0 4px 12px rgba(7, 18, 31, 0.22);
 }
 
 .map-error {

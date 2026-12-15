@@ -20,8 +20,10 @@
   let paintingsPromise = null;
   let allBounds = null;
   let mapResizeObserver = null;
+  let mapLabelGroup = null;
 
   const TILE_SIZE = 256;
+  const MAP_LABEL_MAX_ZOOM = 4;
 
   // Never let the world shrink to an isolated square inside the map card.
   // The minimum zoom is the lowest zoom at which the tile layer still covers
@@ -38,6 +40,13 @@
     if (map.getZoom() < coverZoom) {
       map.setZoom(coverZoom, { animate: false });
     }
+  }
+
+  function updateMapLabels() {
+    if (!map || !mapLabelGroup) return;
+    const shouldShow = map.getZoom() <= MAP_LABEL_MAX_ZOOM;
+    if (shouldShow && !map.hasLayer(mapLabelGroup)) map.addLayer(mapLabelGroup);
+    if (!shouldShow && map.hasLayer(mapLabelGroup)) map.removeLayer(mapLabelGroup);
   }
 
   function loadPaintings() {
@@ -65,7 +74,7 @@
 
   function markerIcon(museum, selected) {
     const count = museum.count || 1;
-    const size = Math.max(11, Math.min(34, Math.round(8 + Math.sqrt(count) * 1.8)));
+    const size = Math.max(14, Math.min(34, Math.round(8 + Math.sqrt(count) * 1.8)));
     return L.divIcon({
       className: selected ? "museum-marker is-selected" : "museum-marker",
       html: `<div class="museum-dot" style="width:${size}px;height:${size}px"></div>`,
@@ -121,6 +130,8 @@
       iconCreateFunction: clusterIcon
     });
     map.addLayer(clusterGroup);
+    mapLabelGroup = L.layerGroup().addTo(map);
+    map.on("zoomend", updateMapLabels);
 
     if (resetEl) {
       resetEl.addEventListener("click", function () {
@@ -219,12 +230,29 @@
       });
       markersById.set(museum.id, marker);
       clusterGroup.addLayer(marker);
+
+      if (museum.mapLabel) {
+        mapLabelGroup.addLayer(
+          L.marker([Number(museum.lat), Number(museum.lon)], {
+            icon: L.divIcon({
+              className: "museum-map-label",
+              html: `<span>${VGA.esc(museum.mapLabel)}</span>`,
+              iconSize: [0, 0],
+              iconAnchor: [0, 0]
+            }),
+            interactive: false,
+            keyboard: false,
+            pane: "tooltipPane"
+          })
+        );
+      }
     });
 
     allBounds = clusterGroup.getBounds();
     map.invalidateSize();
     updateMinZoom();
     fitAll();
+    updateMapLabels();
     // The first layout can still be settling when the map is created (notably
     // on mobile emulation / before fonts and images finish loading). Fit once
     // more after the page has settled, unless the visitor already chose a
