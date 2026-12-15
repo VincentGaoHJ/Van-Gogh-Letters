@@ -1,0 +1,25 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - node --check assets/js/common.js
+        - node --check assets/js/home.js
+        - node --check assets/js/paintings.js
+        - node --check assets/js/letters.js
+        - node --check assets/js/letter.js
+        - node --check scripts/validate-site.mjs
+        - node scripts/validate-site.mjs
+    build:
+      commands:
+        - echo "Static site: no build step"
+  artifacts:
+    baseDirectory: /
+    files:
+      - index.html
+      - paintings.html
+      - letters.html
+      - letter.html
+      - about.html
+      - assets/**/*
+      - data/**/*

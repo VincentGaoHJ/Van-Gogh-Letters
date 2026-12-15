@@ -1,6 +1,6 @@
 # 梵高地图 · Van Gogh Atlas
 
-**在线访问：** <https://gaohaojun.cn/Van-Gogh-Letters/> · **源码：** <https://github.com/VincentGaoHJ/Van-Gogh-Letters>
+**部署目标：** AWS Amplify Hosting（`ap-southeast-1`，GitHub push 自动部署） · **旧站预览：** <https://gaohaojun.cn/Van-Gogh-Letters/> · **源码：** <https://github.com/VincentGaoHJ/Van-Gogh-Atlas>
 
 把文森特·梵高的画作放回世界地图，并沿着 1872—1890 年的时间线重读他的书信。
 
@@ -60,6 +60,8 @@ python3 scripts/build_letters.py
 ├── letters.html               书信时间线与筛选
 ├── letter.html                单封书信阅读器（?id=706）
 ├── about.html                 项目说明、来源与许可
+├── amplify.yml                Amplify Hosting 构建配置
+├── .github/workflows/ci.yml   GitHub Actions 校验
 ├── assets/
 │   ├── css/style.css          全站样式与响应式布局
 │   ├── js/common.js           通用工具、中文名映射、页头导航
@@ -79,7 +81,8 @@ python3 scripts/build_letters.py
 │   └── letters/<id>.json      每封信的原文、译文、注释与来源
 ├── scripts/
 │   ├── build_paintings.py     抓取并归一化画作数据
-│   └── build_letters.py       解析 TEI XML 并写出书信数据
+│   ├── build_letters.py       解析 TEI XML 并写出书信数据
+│   └── validate-site.mjs      站点数据与本地链接校验
 ├── docs/                      README 使用的界面截图
 ├── NOTICE.md                  数据与第三方资源许可说明
 └── requirements.txt
@@ -107,7 +110,17 @@ python3 scripts/build_letters.py
 
 ## 部署
 
-任何静态文件服务器都可以托管这个目录。GitHub Pages 只需把仓库推送到 Pages 分支或 `main` 分支的 Pages 设置；无需构建步骤，但请确认服务器以 UTF-8 提供 `.json` 文件（常见静态服务器默认如此）。
+生产站点使用独立的 private 仓库 `Van-Gogh-Atlas`，通过 AWS Amplify Hosting 的原生 GitHub 集成自动部署：
+
+- **触发方式**：push 到 `main` 后，Amplify 自动读取仓库根目录的 `amplify.yml` 并构建、发布。
+- **区域**：`ap-southeast-1`。
+- **构建**：`amplify.yml` 的 preBuild 阶段先运行 JavaScript 语法检查和 `scripts/validate-site.mjs` 的数据 / 链接校验；不执行前端打包步骤。
+- **发布内容**：仅五个页面（`index.html`、`paintings.html`、`letters.html`、`letter.html`、`about.html`）以及 `assets/`、`data/`。
+- **CI**：`.github/workflows/ci.yml` 会在 push / pull request 时执行同样校验；部署由 Amplify 的 GitHub push 集成负责。
+- **首次连接**：在 AWS Amplify Console 中连接此仓库的 `main` 分支；应用创建后通常不再需要重复连接。
+- **域名**：在 Amplify Console 的 Domain management 中添加并完成 DNS 验证；域名由站点所有者申请和绑定。
+
+旧的 GitHub Pages 站点仍是独立预览，不参与新仓库的发布链路。
 
 ## License
 

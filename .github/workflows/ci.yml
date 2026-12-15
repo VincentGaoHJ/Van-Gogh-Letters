@@ -1,0 +1,39 @@
+name: Site checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/common.js
+          node --check assets/js/home.js
+          node --check assets/js/paintings.js
+          node --check assets/js/letters.js
+          node --check assets/js/letter.js
+          node --check scripts/validate-site.mjs
+
+      - name: Validate site data and links
+        run: node scripts/validate-site.mjs
