@@ -1,6 +1,7 @@
 # 梵高地图 · Van Gogh Atlas
 
-**部署目标：** AWS Amplify Hosting（`ap-southeast-1`，GitHub push 自动部署） · **旧站预览：** <https://gaohaojun.cn/Van-Gogh-Letters/> · **源码：** <https://github.com/VincentGaoHJ/Van-Gogh-Atlas>
+**在线访问（Amplify 默认域名，自定义域名待绑定）：** <https://main.d369rzlpfec0h8.amplifyapp.com/>  
+**旧站预览：** <https://gaohaojun.cn/Van-Gogh-Letters/> · **源码：** <https://github.com/VincentGaoHJ/Van-Gogh-Atlas>
 
 把文森特·梵高的画作放回世界地图，并沿着 1872—1890 年的时间线重读他的书信。
 
@@ -112,13 +113,13 @@ python3 scripts/build_letters.py
 
 生产站点使用独立的 private 仓库 `Van-Gogh-Atlas`，通过 AWS Amplify Hosting 的原生 GitHub 集成自动部署：
 
-- **触发方式**：push 到 `main` 后，Amplify 自动读取仓库根目录的 `amplify.yml` 并构建、发布。
-- **区域**：`ap-southeast-1`。
+- **Amplify 应用**：`Van-Gogh-Atlas`（app ID `d369rzlpfec0h8`），区域 `ap-southeast-1`，分支 `main`。
+- **默认访问地址**：<https://main.d369rzlpfec0h8.amplifyapp.com/>（格式为 `<branch>.<app-id>.amplifyapp.com`；`<app-id>.amplifyapp.com` 本身不是该分支的站点地址）。
+- **触发方式**：push 到 `main` 后，Amplify 自动读取仓库根目录的 `amplify.yml` 并构建、发布；已通过一次 push 验证自动触发。
 - **构建**：`amplify.yml` 的 preBuild 阶段先运行 JavaScript 语法检查和 `scripts/validate-site.mjs` 的数据 / 链接校验；不执行前端打包步骤。
 - **发布内容**：仅五个页面（`index.html`、`paintings.html`、`letters.html`、`letter.html`、`about.html`）以及 `assets/`、`data/`。
 - **CI**：`.github/workflows/ci.yml` 会在 push / pull request 时执行同样校验；部署由 Amplify 的 GitHub push 集成负责。
-- **首次连接**：在 AWS Amplify Console 中连接此仓库的 `main` 分支；应用创建后通常不再需要重复连接。
-- **域名**：在 Amplify Console 的 Domain management 中添加并完成 DNS 验证；域名由站点所有者申请和绑定。
+- **域名**：自定义域名待绑定。在 AWS Amplify Console → Van-Gogh-Atlas → Domain management 中添加域名，并按提示配置 DNS 记录；域名由站点所有者申请和绑定。
 
 旧的 GitHub Pages 站点仍是独立预览，不参与新仓库的发布链路。
 
