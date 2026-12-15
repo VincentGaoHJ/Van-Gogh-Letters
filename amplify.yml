@@ -12,7 +12,7 @@ frontend:
         - node scripts/validate-site.mjs
     build:
       commands:
-        - echo "Static site: no build step"
+        - echo "Static site - no build step"
   artifacts:
     baseDirectory: /
     files:
