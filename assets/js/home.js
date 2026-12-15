@@ -19,6 +19,26 @@
   let selectedMuseumId = null;
   let paintingsPromise = null;
   let allBounds = null;
+  let mapResizeObserver = null;
+
+  const TILE_SIZE = 256;
+
+  // Never let the world shrink to an isolated square inside the map card.
+  // The minimum zoom is the lowest zoom at which the tile layer still covers
+  // the whole viewport (the "cover" fit, as opposed to the old "contain"
+  // fit that left wide empty margins on narrow or very wide cards).
+  function coverZoomForSize(size) {
+    return Math.max(1, Math.ceil(Math.log2(Math.max(size.x, size.y) / TILE_SIZE)));
+  }
+
+  function updateMinZoom() {
+    if (!map) return;
+    const coverZoom = coverZoomForSize(map.getSize());
+    map.setMinZoom(coverZoom);
+    if (map.getZoom() < coverZoom) {
+      map.setZoom(coverZoom, { animate: false });
+    }
+  }
 
   function loadPaintings() {
     if (!paintingsPromise) {
@@ -38,6 +58,7 @@
 
   function fitAll() {
     if (map && allBounds && allBounds.isValid()) {
+      updateMinZoom();
       map.fitBounds(allBounds, { padding: [20, 20], maxZoom: 4, animate: false });
     }
   }
@@ -78,9 +99,10 @@
     map = L.map(mapEl, {
       zoomControl: true,
       scrollWheelZoom: false,
-      minZoom: 0,
+      minZoom: 1,
       attributionControl: true
     }).setView([30, 5], 2);
+    updateMinZoom();
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -138,13 +160,27 @@
       });
     }
 
-    window.addEventListener("resize", function () {
-      if (map) map.invalidateSize();
-    });
+    let resizeFrame = 0;
+    function handleMapResize() {
+      if (resizeFrame) cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(function () {
+        resizeFrame = 0;
+        if (!map) return;
+        map.invalidateSize();
+        updateMinZoom();
+      });
+    }
+
+    window.addEventListener("resize", handleMapResize);
+    if (typeof ResizeObserver !== "undefined") {
+      mapResizeObserver = new ResizeObserver(handleMapResize);
+      mapResizeObserver.observe(mapEl);
+    }
 
     window.addEventListener("load", function () {
       if (!map) return;
       map.invalidateSize();
+      updateMinZoom();
       if (!selectedMuseumId) fitAll();
     });
 
@@ -187,6 +223,7 @@
 
     allBounds = clusterGroup.getBounds();
     map.invalidateSize();
+    updateMinZoom();
     fitAll();
     // The first layout can still be settling when the map is created (notably
     // on mobile emulation / before fonts and images finish loading). Fit once
@@ -195,6 +232,7 @@
     window.setTimeout(function () {
       if (!map || selectedMuseumId) return;
       map.invalidateSize();
+      updateMinZoom();
       fitAll();
     }, 250);
   }

@@ -2697,6 +2697,16 @@ em {
     grid-template-columns: 1fr;
   }
 
+  /* Keep the stacked map/panel aligned, and avoid a map card wider than
+     the 1024px world at zoom 2 (which would expose empty side bands).
+     The extra 24px leaves room for the centred viewport at zoom 2. */
+  .map-wrap,
+  .map-panel {
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+  }
+
   .map-wrap {
     height: clamp(420px, 60vh, 600px);
   }
