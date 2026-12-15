@@ -1,5 +1,7 @@
 # 梵高地图 · Van Gogh Atlas
 
+**在线访问：** <https://gaohaojun.cn/Van-Gogh-Letters/> · **源码：** <https://github.com/VincentGaoHJ/Van-Gogh-Letters>
+
 把文森特·梵高的画作放回世界地图，并沿着 1872—1890 年的时间线重读他的书信。
 
 这是一个纯静态网站：画作馆藏来自 Wikidata，图片来自 Wikimedia Commons，书信来自 Van Gogh Museum 与 Huygens ING 编辑的 *Vincent van Gogh – The Letters*。界面为中文，书信阅读区保留 2009 年英文译文与荷兰语 / 法语 / 英语原文。
